@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Silent Night, un carillon nella neve</title>
+  <meta name="description" content="Gira la chiavetta e ascolta Silent Night dentro una palla di neve. Alla fine c’è un augurio.">
+  <meta name="theme-color" content="#070d20">
+
+  <!-- Anteprima dei link (WhatsApp e simili): titolo e descrizione -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:title" content="Silent Night, un carillon nella neve">
+  <meta property="og:description" content="Gira la chiavetta e ascolta Silent Night dentro una palla di neve. Alla fine c’è un augurio.">
+  <meta name="twitter:card" content="summary">
+
+  <!-- Icona della scheda: la stella, disegnata qui -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23070d20'/%3E%3Cpath d='M16 4c.9 7.4 3.600 10.700 12 12-8.400 1.300-11.100 4.600-12 12-.9-7.400-3.600-10.700-12-12 8.400-1.300 11.100-4.600 12-12z' fill='%23f3be73'/%3E%3C/svg%3E">
+
+  <!-- Font: solo Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&amp;family=Hanken+Grotesk:wght@400..600&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="pagina">
+
+    <!-- Titolo e autori -->
+    <header class="testata">
+      <h1 lang="en">Silent Night</h1>
+      <p class="autori">
+        <span><i lang="de">Stille Nacht</i>, 1818.</span>
+        <span>Musica di Franz Xaver Gruber,</span>
+        <span>testo di Joseph Mohr.</span>
+      </p>
+    </header>
+
+    <!-- Scena: palla di neve, base e chiavetta -->
+    <section class="scena" aria-label="Carillon">
+      <div class="alone" aria-hidden="true"></div>
+      <div class="carillon">
+        <canvas class="disegno" role="img" aria-label="Una palla di neve su una base rosso scuro. Dentro, un villaggio di notte con un abete e una stella in cima."></canvas>
+        <button class="palla" type="button" aria-label="Scuoti la palla di neve"></button>
+        <button class="chiavetta" type="button" aria-label="Carica il carillon di mezzo giro" aria-describedby="stato">
+          <canvas aria-hidden="true"></canvas>
+        </button>
+      </div>
+    </section>
+    <p class="stato" id="stato" role="status">Gira la chiavetta in tondo, poi lasciala andare.</p>
+
+    <!-- Parole della prima strofa, una riga alla volta -->
+    <section class="parole" aria-label="Parole della canzone">
+      <ol lang="en">
+        <li>Silent night! Holy night!</li>
+        <li>All is calm, all is bright,</li>
+        <li>Round yon virgin mother and child!</li>
+        <li>Holy Infant, so tender and mild,</li>
+        <li>Sleep in heavenly peace,</li>
+        <li>Sleep in heavenly peace.</li>
+      </ol>
+      <p class="traduzione">Versi inglesi di John Freeman Young, 1859.</p>
+    </section>
+
+    <!-- Dedica e link da regalare -->
+    <form class="dedica" novalidate>
+      <label for="nome">Per chi è questo carillon?</label>
+      <div class="campo">
+        <input id="nome" name="nome" type="text" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Nome" aria-describedby="aiuto">
+        <button type="submit">Copia il link</button>
+      </div>
+      <p class="aiuto" id="aiuto" role="status">Il nome comparirà nella neve, a fine canzone.</p>
+    </form>
+
+    <button class="audio" type="button" aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 9.600v4.800h3.200L12 18.400V5.600L7.200 9.600z"/>
+        <path class="onde" d="M15.200 9.200a4 4 0 0 1 0 5.600M17.800 6.800a7.400 7.400 0 0 1 0 10.400"/>
+        <path class="sbarra" d="M15.600 9.800l4.400 4.400M20 9.800l-4.400 4.400"/>
+      </svg>
+      <span>Togli l’audio</span>
+    </button>
+
+    <p class="nascosto" id="annuncio" role="status"></p>
+    <noscript><p class="senza-script">Per far suonare il carillon serve JavaScript attivo.</p></noscript>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>
