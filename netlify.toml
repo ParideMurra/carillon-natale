@@ -1,0 +1,3 @@
+# Netlify pubblica solo la cartella del sito, senza build.
+[build]
+  publish = "sito"
